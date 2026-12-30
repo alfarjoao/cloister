@@ -1,0 +1,83 @@
+/* Pagina da Cloister. As cores, as pecas e os cantos sao os da app. */
+:root { --papel: #fff; --tinta: #0c0c0c; --cinza: #595959; --vermelho: #dc291e; --verde: #7ea61c; --amarelo: #f2a900; --azul: #45a0a8; --canto: 1.75rem; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--tinta); color: var(--papel); font: 1.125rem/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -.02em; line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 4.6vw, 4.25rem); font-weight: 750; letter-spacing: -.035em; line-height: 1.02; }
+h2 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); font-weight: 700; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+a { color: inherit; text-underline-offset: .2em; }
+img, svg { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+ol { list-style: none; padding: 0; }
+
+header { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem clamp(1.25rem, 3vw, 2.5rem); }
+header a { padding: .4rem 0; }
+.marca { display: flex; align-items: center; gap: .7rem; font-size: 1.4rem; font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
+main { display: grid; gap: .875rem; padding: 0 .875rem; }
+main > section { border-radius: var(--canto); overflow: hidden; }
+.claro { background: var(--papel); color: var(--tinta); }
+
+.abertura { background: var(--vermelho); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); height: clamp(34rem, calc(100vh - 6.4rem), 48rem); }
+.dizer { padding: clamp(2rem, 4.5vw, 4.5rem); display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
+.dizer p { max-width: 34rem; font-size: 1.25rem; }
+.dizer .nota { font-size: 1rem; margin-top: -.5rem; }
+.botao { display: inline-block; background: var(--papel); color: var(--tinta); border-radius: 99px; padding: 1.05rem 2.1rem; font-size: 1.2rem; font-weight: 650; text-decoration: none; transition: background .15s, color .15s; }
+.botao:hover { background: var(--tinta); color: var(--papel); }
+.instalar .botao { background: var(--vermelho); color: var(--papel); }
+.instalar .botao:hover { background: #b01d14; }
+.no-telemovel { display: none; }
+
+.desenho { position: relative; display: grid; grid-template: minmax(0, 1fr) minmax(0, 2fr) / 1fr 1fr; min-height: 0; }
+.meia, .sol { height: 100%; aspect-ratio: 1; }
+.meia { justify-self: end; background: var(--papel); border-radius: 0 0 0 100%; }
+.sol { background: var(--amarelo); border-radius: 50%; }
+.porta { grid-column: 1 / -1; background: var(--papel); border-radius: 50vw 50vw 0 0; display: flex; justify-content: center; align-items: flex-end; min-height: 0; }
+.porta svg { width: auto; height: 84%; }
+
+.cadeiras, .instalar { padding: clamp(2.5rem, 5vw, 5rem) clamp(1.25rem, 4.5vw, 4.5rem); }
+.cadeiras ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2.5rem); margin: 2.5rem 0 clamp(2.5rem, 5vw, 4.5rem); }
+.arco { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; aspect-ratio: 1 / 1.02; border-radius: 50vw 50vw 0 0; border-bottom: 3px solid var(--tinta); padding-bottom: 1.1rem; margin-bottom: 1.1rem; font-weight: 600; }
+.arco b { font: 750 clamp(4rem, 8.5vw, 8rem)/.95 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -.05em; }
+.vermelho .arco { background: var(--vermelho); color: var(--papel); }
+.verde .arco { background: var(--verde); }
+.amarelo .arco { background: var(--amarelo); }
+.azul .arco { background: var(--azul); }
+.cadeiras li p { color: var(--cinza); margin-top: .35rem; }
+figure img { border-radius: 1.25rem; }
+figcaption { margin-top: 1rem; }
+
+.partes article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 4.5vw, 4.5rem); }
+.partes article p { margin-top: 1rem; max-width: 30rem; }
+.partes img { border-radius: 1.25rem; border: 1px solid #333; }
+.partes .recorte { width: min(100%, 34rem); justify-self: center; }
+
+.instalar > ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3.5vw, 3.5rem); margin: 2.25rem 0; counter-reset: passo; }
+.instalar > ol li { counter-increment: passo; border-top: 3px solid var(--tinta); padding-top: 1.25rem; }
+.instalar > ol li::before { content: counter(passo); display: block; font: 750 2.75rem/1 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; margin-bottom: .75rem; }
+.instalar > ol p { margin-top: .5rem; }
+.saber { margin-top: clamp(3rem, 5vw, 4.5rem); }
+.saber ul { padding-left: 1.2rem; margin-top: 1.25rem; max-width: 46rem; }
+.saber li + li { margin-top: .75rem; }
+
+footer { padding: 2rem clamp(1.25rem, 4.5vw, 4.5rem) 3rem; font-size: 1rem; color: #c9c9c9; }
+footer p { max-width: 52rem; }
+footer p + p { margin-top: .75rem; }
+
+@media (max-width: 860px) {
+  .abertura { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .dizer { padding-bottom: 1.5rem; }
+  .meia, .sol { display: none; }
+  .desenho { grid-template: minmax(0, 1fr) / 1fr 1fr; height: 15rem; width: 15rem; justify-self: center; }
+  .cadeiras ol { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
+  .arco b { font-size: clamp(4rem, 20vw, 7rem); }
+  .partes article, .instalar > ol { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 861px) and (max-width: 1180px) {
+  .desenho { grid-template: auto minmax(0, 1fr) / repeat(2, minmax(0, 1fr)); }
+  .meia, .sol { width: 100%; height: auto; }
+  .porta svg { height: auto; width: 80%; }
+}
+@media (hover: none) and (pointer: coarse) and (max-width: 1000px) { .no-telemovel { display: block; } .no-pc { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .botao { transition: none; } }
